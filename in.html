@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log In</title>
+
+  <script src="pass.js" defer></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #060607;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #5facfc;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #5facfc;
+    }
+
+    .submit-button {
+      background: linear-gradient(#5facfc);
+      color: rgb(0, 0, 0);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 45px;
+    }
+
+    .submit-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+<form onsubmit="return passcheck()">
+  <h2>CODE PAGLU</h2>
+
+  <input type="text" placeholder="Username" required />
+  <input type="password" placeholder="Password" id="pass1" required />
+
+  <input class="submit-button" type="submit" value="Login" />
+</form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

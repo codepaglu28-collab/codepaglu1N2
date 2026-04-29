@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Code Paglu</title>
+    <link rel="icon" type="image/x-icon" href="123.png">
+<style>
+    .button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 18px;
+    color: #ffffff;
+    background: linear-gradient(#5facfc);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+</style>
+    <script>
+  // 🔒 Always check login
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+
+  // 🚫 Prevent page from being cached
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted || window.performance.getEntriesByType("navigation")[0].type === "back_forward") {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.replace("login.html");
+      }
+    }
+  });
+
+  // 🚫 Block back button
+  history.pushState(null, null, location.href);
+  window.onpopstate = function () {
+    history.go(1);
+  };
+</script>
+</head>
+<body bgcolor="#050506">
+      <button class="button" onclick="logout()">
+      <b style="color: black;">Log Out</b>
+
+    </button>
+    <CENter><h1 style="color: white;">PART A</h1></CENter>
+    <pre>
+# Fibonacci numbers
+def fibo(n):
+    a = 0
+    b = 1
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+
+n = int(input("enter the limit: "))
+fibo(n)
+<hr>
+
+# Python program to find factorial and sum
+def fact(n):
+    return 1 if (n == 1 or n == 0) else n * fact(n - 1)
+
+def sum_n(n):
+    return 0 if (n == 0) else n + sum_n(n - 1)
+
+num = int(input("Enter any number: "))
+print("1-To find factorial, 2-To find sum, 3-Exit")
+opt = int(input("Enter option: "))
+
+if opt == 1:
+    print("Factorial of", num, "is:", fact(num))
+elif opt == 2:
+    print("Sum of", num, "is:", sum_n(num))
+else:
+    print("Exit")
+
+<hr>
+# Simple and Compound Interest
+def simpInt(p, t, r):
+    si = float(p * t * r / 100)
+    return si
+
+def compInt(p, t, r):
+    ci = float(p * ((1 + r / 100) ** t - 1))
+    return ci
+
+p = float(input('Enter amount: '))
+t = float(input('Enter time: '))
+r = float(input('Enter rate: '))
+
+si = simpInt(p, t, r)
+ci = compInt(p, t, r)
+
+print("Simple interest is", si)
+print("Compound interest is", ci)
+
+diff = ci - si
+print("Difference is", diff)
+<hr>
+
+# File character count
+def charcount(file_name):
+    vowels = "aeiouAEIOU"
+    vc = cc = uc = lc = 0
+
+    with open(file_name, "r") as file:
+        text = file.read()
+
+    for char in text:
+        if char.isalpha():
+            if char in vowels:
+                vc += 1
+            else:
+                cc += 1
+            if char.isupper():
+                uc += 1
+            elif char.islower():
+                lc += 1
+
+    print("Vowels:", vc)
+    print("Consonants:", cc)
+    print("Uppercase:", uc)
+    print("Lowercase:", lc)
+
+def create_text_file(file_name, content):
+    with open(file_name, "w") as file:
+        file.write(content)
+
+file_name = "sample.txt"
+content = input("Enter text: ")
+create_text_file(file_name, content)
+charcount(file_name)
+
+<hr>
+# Line, word, char count
+def textcount(file_name):
+    lc = wc = cc = 0
+    with open(file_name, "r") as file:
+        for line in file:
+            lc += 1
+            wc += len(line.split())
+            cc += len(line)
+
+    print("Lines:", lc)
+    print("Words:", wc)
+    print("Characters:", cc)
+
+def create(file_name, content):
+    with open(file_name, "w") as file:
+        file.write(content)
+
+file_name = "sample.txt"
+content = """Hello Students
+This is a sample text file.
+It contains multiple lines."""
+create(file_name, content)
+textcount(file_name)
+<hr>
+import pickle
+
+while True:
+    print(''' 1. Create Binary File.
+ 2. Display the File.
+ 3. Exit''')
+
+    a = int(input('choose a command (1-2,3-exit): '))
+
+    if a == 1:
+        f = open('student.dat', 'wb')
+        x = int(input('How many student: '))
+
+        for i in range(x):
+            name = input('Name: ')
+            english = int(input('English Mark: '))
+            lan = int(input("Language Marks"))
+            phy = int(input('Physics Mark: '))
+            chem = int(input('Chemistry Mark: '))
+            maths = int(input('Maths Mark: '))
+            cs = int(input('CS Mark: '))
+
+            t = [name, english, lan, phy, chem, maths, cs]
+            pickle.dump(t, f)
+
+        f.close()
+
+    elif a == 2:
+        f = open('student.dat', 'rb')
+        try:
+            while True:
+                p = pickle.load(f)
+                print(p)
+        except:
+            f.close()
+
+    if a > 2:
+        break
+<hr>
+# program to create and copy records to copy records with percentage 90 and above into another file.
+
+import pickle
+
+while True:
+    print(''' 1. Create Binary File.
+ 2. Display the main File.
+ 3. Create new file wirh >90
+ 4. Exit''')
+
+    a = int(input('choose a command (1-2,9-exit): '))
+
+    if a == 1:
+        f = open('student.dat', 'wb')
+        o = open('stuii.dat', 'wb')
+        x = int(input('How many student: '))
+
+        for i in range(x):
+            name = input('Name: ')
+            english = int(input('English Mark: '))
+            lan = int(input("Language Marks"))
+            phy = int(input('Physics Mark: '))
+            chem = int(input('Chemistry Mark: '))
+            maths = int(input('Maths Mark: '))
+            cs = int(input('CS Mark: '))
+
+            total = phy + chem + cs + maths + english + lan
+            per = (total / 600) * 100
+
+            t = [name, english, lan, phy, chem, maths, cs, total, per]
+            g = [name, english, lan, phy, chem, maths, cs, total, per]
+
+            pickle.dump(t, f)
+
+            if per >= 90:
+                pickle.dump(g, o)
+
+        f.close()
+        o.close()
+
+    elif a == 2:
+        f = open('student.dat', 'rb')
+        try:
+            while True:
+                p = pickle.load(f)
+                print(p)
+        except:
+            f.close()
+
+    elif a == 3:
+        print("Studets with > 90 Marks")
+        f = open('stuii.dat', 'rb')
+        try:
+            while True:
+                o = pickle.load(f)
+                print(o)
+        except:
+            f.close()
+
+    else:
+        break
+
+<hr>
+# Bubble sort
+def bubble_sort(L):
+    n = len(L)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if L[j] > L[j + 1]:
+                L[j], L[j + 1] = L[j + 1], L[j]
+
+def input_list():
+    L = []
+    n = int(input("Enter size: "))
+    for i in range(n):
+        L.append(int(input("Enter element: ")))
+    return L
+
+L = input_list()
+print("Original:", L)
+bubble_sort(L)
+print("Sorted:", L)
+
+<hr>
+# Selection sort in Python
+# Selection sort in Python
+
+def selection_sort(L):
+    n = len(L)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if L[j] < L[min_index]:
+                min_index = j
+        L[i], L[min_index] = L[min_index], L[i]
+
+def input_list():
+    L = []
+    n = int(input("Enter the number of elements in the list: "))
+    for i in range(n):
+        element = int(input("Enter element "))
+        L.append(element)
+    return L
+
+L = input_list()
+print("Original list:", L)
+selection_sort(L)
+print("Sorted list:", L)
+<hr>
+# python program using function to sort the elements of list using insertion sort method
+
+def insertion_sort(L):
+    for i in range(1, len(L)):
+        key = L[i]
+        j = i - 1
+        while j >= 0 and key < L[j]:
+            L[j + 1] = L[j]
+            j -= 1
+        L[j + 1] = key
+
+def input_list():
+    L = []
+    n = int(input("Enter the number of elements in the list: "))
+    for i in range(n):
+        element = int(input("Enter element "))
+        L.append(element)
+    return L
+
+L = input_list()
+print("Original list:", L)
+insertion_sort(L)
+print("Sorted list using insertion sort method:", L)
+<hr>
+# Search function with parameter list name
+# and the value to be searched - Linear Search
+
+def linear_search(arr, target):
+    for index, element in enumerate(arr):
+        if element == target:
+            return index
+    return -1
+
+def input_list():
+    arr = []
+    n = int(input("Enter the number of elements in the list: "))
+    for i in range(n):
+        element = int(input("Enter element "))
+        arr.append(element)
+    return arr
+
+arr = input_list()
+target = int(input("Enter the element to search for: "))
+result = linear_search(arr, target)
+
+if result != -1:
+    print(target, " Element found at index ", result)
+else:
+    print(target, " Element not found in the list.")
+
+<hr>
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+
+def input_list():
+    arr = []
+    n = int(input("Enter the number of elements in the list: "))
+    for i in range(n):
+        element = int(input("Enter the elements in ascending order: "))
+        arr.append(element)
+    return arr
+
+arr = input_list()
+target = int(input("Enter the element to search for: "))
+result = binary_search(arr, target)
+
+if result != -1:
+    print(target, "Element found at index", result)
+else:
+    print(target, "Element not found in the list.")
+
+<hr>
+# initial empty stack
+stack = []
+
+# PUSHing the elements into a stack
+print("Initially stack is empty:", stack)
+
+stack.append('x')
+stack.append('y')
+stack.append('z')
+
+print("After PUSHING stack is:")
+print(stack)
+
+# POPing the elements from a stack
+print("After POPped from stack:")
+print(stack.pop())
+print(stack.pop())
+print(stack.pop())
+
+print("\nmy_stack after elements are popped:")
+print(stack)
+
+<hr>
+# python program to add and display elements from a queue using list
+# Create Queue and perform insert and delete
+
+import queue
+
+# Display the elements in the queue
+def display_queue(q):
+    print("Queue elements are:", end=" ")
+    while not q.empty():
+        element = q.get()
+        print(element, end=" ")
+    print('\nQueue size after REMOVE is', q.qsize())
+
+# Create a Queue object
+q = queue.Queue()
+
+# Add elements to the queue using put()
+q.put(10)
+q.put(20)
+q.put(30)
+
+print('Queue size after INSERT is', q.qsize())
+
+# Display the elements in the queue
+display_queue(q)
+    </pre>
+    <hr style="height: 3em;" >
+    <CENter><h1 style="color: white;">PART B</h1></CENter>
+<pre>
+CREATE TABLE marks (
+    Rollno INT(5) PRIMARY KEY,
+    Sname VARCHAR(15) NOT NULL,
+    Lang INT(3),
+    Eng INT(3),
+    Sub1 INT(3),
+    Sub2 INT(3),
+    Sub3 INT(3),
+    Sub4 INT(3)
+);
+
+INSERT INTO marks VALUES (1010, 'RAJ', 89, 97, 98, 99, 86, 95);
+INSERT INTO marks VALUES (1026, 'KIRAN', 67, 62, 72, 86, 72, 62);
+INSERT INTO marks VALUES (1042, 'ANAND', 78, 87, 92, 82, 72, 76);
+INSERT INTO marks VALUES (1250, 'RAM', 72, 86, 72, 62, 87, 68);
+INSERT INTO marks VALUES (5212, 'VIJAYA', 46, 58, 86, 92, 72, 62);
+INSERT INTO marks VALUES (3622, 'MANOJ', 86, 56, 62, 86, 52, 64);
+INSERT INTO marks VALUES (1948, 'REEHAN', 63, 68, 52, 56, 96, 76);
+INSERT INTO marks VALUES (1482, 'KAJOL', 49, 54, 48, 76, 62, 55);
+INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);
+<hr>
+CREATE TABLE BESCOM (
+    RRNO VARCHAR(10) PRIMARY KEY,
+    CUSTNAME VARCHAR(25) NOT NULL,
+    BILLDATE DATE,
+    UNITS INT(4)
+);
+
+INSERT INTO BESCOM VALUES ('E1120', 'RAJ', '2024-05-05', 250);
+INSERT INTO BESCOM VALUES ('E2210', 'KIRAN', '2024-03-26', 178);
+INSERT INTO BESCOM VALUES ('E1450', 'ANAND', '2024-04-15', 56);
+INSERT INTO BESCOM VALUES ('E2126', 'RAM', '2024-05-08', 782);
+INSERT INTO BESCOM VALUES ('E1562', 'MANJULA', '2024-05-02', 562);
+INSERT INTO BESCOM VALUES ('E6221', 'MANOJ', '2024-05-18', 72);
+INSERT INTO BESCOM VALUES ('E5822', 'REEHAN', '2024-02-19', 92);
+INSERT INTO BESCOM VALUES ('E1692', 'KAJOL', '2024-03-25', 73);
+INSERT INTO BESCOM VALUES ('E6721', 'KUMAR', '2024-07-14', 589);
+INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);
+<hr>
+CREATE TABLE student (
+    Rollno INT(5) PRIMARY KEY,
+    Sname VARCHAR(15) NOT NULL,
+    dob DATE,
+    Gender CHAR(1),
+    Combn VARCHAR(5),
+    Class VARCHAR(6)
+);
+
+INSERT INTO student VALUES (3739, 'Uday', '2004-09-12', 'M', 'PCMC', '2B');
+INSERT INTO student VALUES (1001, 'Raj Kumar', '2005-05-21', 'M', 'BASC', '2A');
+INSERT INTO student VALUES (1005, 'Kiran', '2004-11-15', 'M', 'PCMC', '2B');
+INSERT INTO student VALUES (1042, 'Anand', '2005-12-22', 'M', 'CEBA', '2C');
+INSERT INTO student VALUES (1250, 'Ram', '2004-06-18', 'M', 'PCMC', '2A');
+INSERT INTO student VALUES (5212, 'Vijaya', '2007-07-28', 'F', 'PCMC', '2A');
+INSERT INTO student VALUES (1029, 'Bharath', '2005-01-12', 'M', 'BASC', '2B');
+INSERT INTO student VALUES (2152, 'Rekha', '2006-06-08', 'F', 'CEBA', '2C');
+INSERT INTO student VALUES (1948, 'Reehan', '2005-04-17', 'M', 'CEBA', '2C');
+INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');
+<hr>
+CREATE TABLE Library (
+    Title VARCHAR(75) NOT NULL,
+    Author VARCHAR(60),
+    Year INT(4),
+    Category VARCHAR(25),
+    Price FLOAT(7,2),
+    Qty INT(4)
+);
+
+INSERT INTO Library VALUES ('The Data Science', 'Darshan', 2019, 'Data science', 750.00, 12);
+INSERT INTO Library VALUES ('Computer Programs', 'Harsha', NULL, 'Computer', 700.00, 6);
+INSERT INTO Library VALUES ('Computer Science', 'Reeta', 2019, 'Textbook', 450.00, 4);
+INSERT INTO Library VALUES ('AI', 'Sagar', 2016, 'AI', 200.00, 7);
+INSERT INTO Library VALUES ('Robots', 'Arshan', 2018, 'Textbook', 750.00, 9);
+INSERT INTO Library VALUES ('AI 2041', 'Ramya', 2021, 'AI', 1000.00, 2);
+INSERT INTO Library VALUES ('Hardware and Software', 'Chethan', 2000, 'Computer science', 500.00, 7);
+INSERT INTO Library VALUES ('Automation', 'Dev', 2018, 'Science', 750.00, 4);
+INSERT INTO Library VALUES ('Healthcare and AI', 'Eshwar', 2019, 'AI', 950.00, 9);
+INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);
+</pre>
+<script>
+function logout() {
+  localStorage.removeItem("loggedIn");
+
+  // 🔥 Replace instead of href (important)
+  window.location.replace("index.html");
+}
+</script>
+</body>
+</html>

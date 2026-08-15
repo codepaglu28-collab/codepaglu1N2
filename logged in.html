@@ -6,19 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <title>Code Paglu</title>
     <link rel="icon" type="image/x-icon" href="123.png">
-<style>
-    .button {
-    margin-top: 20px;
-    padding: 12px 25px;
-    font-size: 18px;
-    color: #ffffff;
-    background: linear-gradient(#5facfc);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-</style>
+    <script src="copy.js" defer></script>
     <script>
   // 🔒 Always check login
   if (localStorage.getItem("loggedIn") !== "true") {
@@ -41,13 +29,20 @@
   };
 </script>
 </head>
-<body bgcolor=#050506>
+<body>
+<div class="topbar">
+    <div class="brand"><span class="dot"></span>CODE PAGLU<span class="page-tag">1st Year Code</span></div>
     <button class="button" onclick="logout()">
-      <b style="color: black;">Log Out</b>
-
+      <b>Log Out</b>
     </button>
-<pre>
-# Swap two numbers using third variable
+</div>
+<div class="page-shell">
+<div class="page-intro">
+    <h1>1st Year Programs</h1>
+    <p>Core Python exercises &mdash; click Copy on any snippet.</p>
+</div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Swap two numbers using third variable</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Swap two numbers using third variable
 
 a = int(input("Enter the value of a:"))
 b = int(input("Enter the value of b:"))
@@ -60,11 +55,9 @@ a = b
 b = temp
 
 print("The values after swapping:")
-print("a=", a, "b=", b)
-
-<hr>
-
-# Arithmetic operation
+print("a=", a, "b=", b)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Arithmetic operation</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Arithmetic operation
 
 a = int(input("Enter the first number:"))
 b = int(input("Enter the second number:"))
@@ -73,11 +66,9 @@ print("The addition of the given number=", a + b)
 print("The Subtraction of the given number=", a - b)
 print("The Multiplication of the given number=", a * b)
 print("The Floor division/Quotient of the given number=", a / b)
-print("The Remainder of the given number=", a % b)
-
-<hr>
-
-# Area and perimeter of a rectangle
+print("The Remainder of the given number=", a % b)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Area and perimeter of a rectangle</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Area and perimeter of a rectangle
 
 l = float(input("Enter the length of the rectangle:"))
 w = float(input("Enter the width of the rectangle:"))
@@ -86,11 +77,9 @@ area = l * w
 perimeter = 2 * (l + w)
 
 print("Area of the rectangle=", area)
-print("Perimeter of the rectangle=", perimeter)
-
-<hr>
-
-# Simple Interest
+print("Perimeter of the rectangle=", perimeter)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Simple Interest</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Simple Interest
 
 p = float(input("Enter the Principal amount:"))
 r = float(input("Enter the Rate of Interest per annum:"))
@@ -100,11 +89,9 @@ SI = p * r * t / 100
 AP = p + SI
 
 print("simple Interest=", SI)
-print("Amount Payable=", AP)
-
-<hr>
-
-# Largest of three numbers
+print("Amount Payable=", AP)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Largest of three numbers</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Largest of three numbers
 
 num1 = int(input("Enter the first number:"))
 num2 = int(input("Enter the second number:"))
@@ -118,11 +105,9 @@ if num2 > largest:
 if num3 > largest:
     largest = num3
 
-print("The largest number is:", largest)
-
-<hr>
-
-# Driving licence eligibility
+print("The largest number is:", largest)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Driving licence eligibility</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Driving licence eligibility
 
 name = input("Enter the user's name:")
 age = int(input("Enter the user's age:"))
@@ -130,11 +115,9 @@ age = int(input("Enter the user's age:"))
 if age >= 18:
     print("Hi", name, "You are eligible to vote")
 else:
-    print("Hi", name, "You are not eligible to vote")
-
-<hr>
-
-# Print minimum and maximum of five numbers
+    print("Hi", name, "You are not eligible to vote")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Print minimum and maximum of five numbers</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Print minimum and maximum of five numbers
 
 num1 = int(input("Enter the first number:"))
 num2 = int(input("Enter the second number:"))
@@ -166,11 +149,9 @@ elif num5 > max:
     max = num5
 
 print("Maximum number:", max)
-print("Minimum number:", min)
-
-<hr>
-
-# Grade
+print("Minimum number:", min)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Grade</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Grade
 
 percentage = float(input("Enter the percentage of marks:"))
 
@@ -185,11 +166,9 @@ elif percentage >= 60:
 else:
     grade = 'E'
 
-print("The Grade for the given percentage is:", grade)
-
-<hr>
-
-# Table
+print("The Grade for the given percentage is:", grade)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Table</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Table
 
 def table(number):
     for i in range(1, 11):
@@ -197,11 +176,9 @@ def table(number):
         print(number, "x", i, "=", result)
 
 number = int(input("Enter the number to print the table:"))
-table(number)
-
-<hr>
-
-# Sum of digits
+table(number)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Sum of digits</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Sum of digits
 
 n = int(input("Enter an integer number:"))
 sum = 0
@@ -211,11 +188,9 @@ while n > 0:
     sum = sum + digit
     n = int(n // 10)
 
-print("Sum of the digits =", sum)
-
-<hr>
-
-# Palindrome
+print("Sum of the digits =", sum)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Palindrome</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Palindrome
 
 n = int(input("Enter the number:"))
 
@@ -230,22 +205,18 @@ while num > 0:
 if n == rev:
     print(n, "is a palindrome")
 else:
-    print(n, "is not a palindrome")
-
-<hr>
-
-# PATTERN
+    print(n, "is not a palindrome")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">PATTERN</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># PATTERN
 
 rows = 5
 
 for i in range(rows, 0, -1):
     for j in range(1, i + 1):
         print(j, end=" ")
-    print()
-
-<hr>
-
-# Function add_prefix
+    print()</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Function add_prefix</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Function add_prefix
 
 def add_prefix(name, gender):
     if gender == 'M' or gender == 'm':
@@ -260,11 +231,9 @@ gender = input("Enter your Gender M/F:")
 
 result = add_prefix(name, gender)
 
-print("Hi " + result)
-
-<hr>
-
-# Quadratic equation
+print("Hi " + result)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Quadratic equation</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Quadratic equation
 
 def quadratic():
     a = float(input("Enter the value of a:"))
@@ -282,11 +251,9 @@ def quadratic():
     else:
         print("The quadratic equation has zero real roots")
 
-quadratic()
-
-<hr>
-
-# Swapping using function
+quadratic()</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Swapping using function</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Swapping using function
 
 def swap(num1, num2):
     if num1 < num2:
@@ -300,11 +267,9 @@ number2 = int(input("Enter the value for number2:"))
 result1, result2 = swap(number1, number2)
 
 print("Original numbers: number1=", number1, "number2=", number2)
-print("After swapping: number1=", result1, "number2=", result2)
-
-<hr>
-
-# Count characters
+print("After swapping: number1=", result1, "number2=", result2)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Count characters</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Count characters
 
 a = input("Enter the text:")
 
@@ -325,11 +290,9 @@ for i in range(len(a)):
 print("no of alphabets:", alpha)
 print("no of digits:", digit)
 print("no of words:", space + 1)
-print("no of special symbols:", spl)
-
-<hr>
-
-def convert(a):
+print("no of special symbols:", spl)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">def convert(a):</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>def convert(a):
     if " " in a:
         b = a.split(" ")
         if len(b) > 1:
@@ -338,11 +301,9 @@ def convert(a):
             print("One word")
 
 text = input("Enter the text:")
-convert(text)
-
-<hr>
-
-# Replace space with hyphen
+convert(text)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Replace space with hyphen</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Replace space with hyphen
 
 def replace(a):
     return a.replace(" ", "-")
@@ -351,11 +312,9 @@ text = input("Enter the sentence:")
 result = replace(text)
 
 print("Entered text is", text)
-print("Replacing text is", result)
-
-<hr>
-
-# Occurrence
+print("Replacing text is", result)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Occurrence</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Occurrence
 
 list1 = eval(input("Enter the elements:"))
 num = int(input("Enter the element to check the number of times occured in the list:"))
@@ -363,22 +322,18 @@ num = int(input("Enter the element to check the number of times occured in the l
 if num in list1:
     print(num, "is present", list1.count(num), "number of times")
 else:
-    print(num, "is not present in the list")
-
-<hr>
-
-# largest in list
+    print(num, "is not present in the list")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">largest in list</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># largest in list
 
 def largest(list1):
     largest = max(list1)
     return largest
 
 L = eval(input("Enter the elements:"))
-print("The largest element in the given list is", largest(L))
-
-<hr>
-
-# modify list remove duplicates
+print("The largest element in the given list is", largest(L))</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">modify list remove duplicates</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># modify list remove duplicates
 
 Lst = eval(input("Enter a list:"))
 Lst1 = []
@@ -387,11 +342,9 @@ for i in Lst:
     if i not in Lst1:
         Lst1.append(i)
 
-print("list without duplicate elements", Lst1)
-
-<hr>
-
-# Email separation
+print("list without duplicate elements", Lst1)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Email separation</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Email separation
 
 emails = tuple()
 username = tuple()
@@ -413,11 +366,9 @@ print("\nThe username in the email ids are:")
 print(username)
 
 print("\nThe domain name in the email ids are:")
-print(domainname)
-
-<hr>
-
-# Name search in tuple
+print(domainname)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Name search in tuple</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Name search in tuple
 
 name = tuple()
 n = int(input("How many names do you want to enter?: "))
@@ -434,11 +385,9 @@ search = input("\nEnter the name of the student you want to search: ")
 if search in name:
     print("The name", search, "is present in the tuple")
 else:
-    print("The name", search, "is not found in the tuple")
-
-<hr>
-
-# Frequency of characters
+    print("The name", search, "is not found in the tuple")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Frequency of characters</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Frequency of characters
 
 st = input("Enter a string: ")
 
@@ -451,11 +400,9 @@ for ch in st:
         dic[ch] = 1
 
 for key in dic:
-    print(key, ':', dic[key])
-
-<hr>
-
-# Dictionary student marks
+    print(key, ':', dic[key])</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Dictionary student marks</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Dictionary student marks
 
 d = {}
 i = 1
@@ -480,9 +427,8 @@ for key in d:
         found = True
 
 if not found:
-    print("None got 75% marks")
-<hr>
-    </pre>
+    print("None got 75% marks")</pre></div>
+</div>
 <script>
 function logout() {
   localStorage.removeItem("loggedIn");

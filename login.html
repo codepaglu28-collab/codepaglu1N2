@@ -6,19 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <title>Code Paglu</title>
     <link rel="icon" type="image/x-icon" href="123.png">
-<style>
-    .button {
-    margin-top: 20px;
-    padding: 12px 25px;
-    font-size: 18px;
-    color: #ffffff;
-    background: linear-gradient(#5facfc);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-</style>
+    <script src="copy.js" defer></script>
     <script>
   // 🔒 Always check login
   if (localStorage.getItem("loggedIn") !== "true") {
@@ -41,14 +29,21 @@
   };
 </script>
 </head>
-<body bgcolor="#050506">
-      <button class="button" onclick="logout()">
-      <b style="color: black;">Log Out</b>
-
+<body>
+<div class="topbar">
+    <div class="brand"><span class="dot"></span>CODE PAGLU<span class="page-tag">2nd Year Code</span></div>
+    <button class="button" onclick="logout()">
+      <b>Log Out</b>
     </button>
-    <CENter><h1 style="color: white;">PART A</h1></CENter>
-    <pre>
-# Fibonacci numbers
+</div>
+<div class="page-shell">
+<div class="page-intro">
+    <h1>2nd Year Programs</h1>
+    <p>Python fundamentals &amp; SQL reference &mdash; click Copy on any snippet.</p>
+</div>
+<div class="section-header"><div class="chip">PART <span>A</span></div><div class="line"></div></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Fibonacci numbers</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Fibonacci numbers
 def fibo(n):
     a = 0
     b = 1
@@ -57,10 +52,9 @@ def fibo(n):
         a, b = b, a + b
 
 n = int(input("enter the limit: "))
-fibo(n)
-<hr>
-
-# Python program to find factorial and sum
+fibo(n)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Python program to find factorial and sum</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Python program to find factorial and sum
 def fact(n):
     return 1 if (n == 1 or n == 0) else n * fact(n - 1)
 
@@ -76,10 +70,9 @@ if opt == 1:
 elif opt == 2:
     print("Sum of", num, "is:", sum_n(num))
 else:
-    print("Exit")
-
-<hr>
-# Simple and Compound Interest
+    print("Exit")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Simple and Compound Interest</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Simple and Compound Interest
 def simpInt(p, t, r):
     si = float(p * t * r / 100)
     return si
@@ -99,10 +92,9 @@ print("Simple interest is", si)
 print("Compound interest is", ci)
 
 diff = ci - si
-print("Difference is", diff)
-<hr>
-
-# File character count
+print("Difference is", diff)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">File character count</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># File character count
 def charcount(file_name):
     vowels = "aeiouAEIOU"
     vc = cc = uc = lc = 0
@@ -133,10 +125,9 @@ def create_text_file(file_name, content):
 file_name = "sample.txt"
 content = input("Enter text: ")
 create_text_file(file_name, content)
-charcount(file_name)
-
-<hr>
-# Line, word, char count
+charcount(file_name)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Line, word, char count</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Line, word, char count
 def textcount(file_name):
     lc = wc = cc = 0
     with open(file_name, "r") as file:
@@ -158,9 +149,9 @@ content = """Hello Students
 This is a sample text file.
 It contains multiple lines."""
 create(file_name, content)
-textcount(file_name)
-<hr>
-import pickle
+textcount(file_name)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">import pickle</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>import pickle
 
 while True:
     print(''' 1. Create Binary File.
@@ -197,9 +188,9 @@ while True:
             f.close()
 
     if a > 2:
-        break
-<hr>
-# program to create and copy records to copy records with percentage 90 and above into another file.
+        break</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">program to create and copy records to copy re...</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># program to create and copy records to copy records with percentage 90 and above into another file.
 
 import pickle
 
@@ -259,10 +250,9 @@ while True:
             f.close()
 
     else:
-        break
-
-<hr>
-# Bubble sort
+        break</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Bubble sort</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Bubble sort
 def bubble_sort(L):
     n = len(L)
     for i in range(n):
@@ -280,10 +270,9 @@ def input_list():
 L = input_list()
 print("Original:", L)
 bubble_sort(L)
-print("Sorted:", L)
-
-<hr>
-# Selection sort in Python
+print("Sorted:", L)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Selection sort in Python</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Selection sort in Python
 # Selection sort in Python
 
 def selection_sort(L):
@@ -306,9 +295,9 @@ def input_list():
 L = input_list()
 print("Original list:", L)
 selection_sort(L)
-print("Sorted list:", L)
-<hr>
-# python program using function to sort the elements of list using insertion sort method
+print("Sorted list:", L)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">python program using function to sort the ele...</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># python program using function to sort the elements of list using insertion sort method
 
 def insertion_sort(L):
     for i in range(1, len(L)):
@@ -330,9 +319,9 @@ def input_list():
 L = input_list()
 print("Original list:", L)
 insertion_sort(L)
-print("Sorted list using insertion sort method:", L)
-<hr>
-# Search function with parameter list name
+print("Sorted list using insertion sort method:", L)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Search function with parameter list name</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># Search function with parameter list name
 # and the value to be searched - Linear Search
 
 def linear_search(arr, target):
@@ -356,10 +345,9 @@ result = linear_search(arr, target)
 if result != -1:
     print(target, " Element found at index ", result)
 else:
-    print(target, " Element not found in the list.")
-
-<hr>
-def binary_search(arr, target):
+    print(target, " Element not found in the list.")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">def binary_search(arr, target):</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>def binary_search(arr, target):
     left, right = 0, len(arr) - 1
 
     while left <= right:
@@ -389,10 +377,9 @@ result = binary_search(arr, target)
 if result != -1:
     print(target, "Element found at index", result)
 else:
-    print(target, "Element not found in the list.")
-
-<hr>
-# initial empty stack
+    print(target, "Element not found in the list.")</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">initial empty stack</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># initial empty stack
 stack = []
 
 # PUSHing the elements into a stack
@@ -412,10 +399,9 @@ print(stack.pop())
 print(stack.pop())
 
 print("\nmy_stack after elements are popped:")
-print(stack)
-
-<hr>
-# python program to add and display elements from a queue using list
+print(stack)</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">python program to add and display elements fr...</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre># python program to add and display elements from a queue using list
 # Create Queue and perform insert and delete
 
 import queue
@@ -440,11 +426,10 @@ print('Queue size after INSERT is', q.qsize())
 
 # Display the elements in the queue
 display_queue(q)
-    </pre>
-    <hr style="height: 3em;" >
-    <CENter><h1 style="color: white;">PART B</h1></CENter>
-<pre>
-CREATE TABLE marks (
+    </pre></div>
+<div class="section-header"><div class="chip">PART <span>B</span></div><div class="line"></div></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE marks (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>CREATE TABLE marks (
     Rollno INT(5) PRIMARY KEY,
     Sname VARCHAR(15) NOT NULL,
     Lang INT(3),
@@ -463,9 +448,9 @@ INSERT INTO marks VALUES (5212, 'VIJAYA', 46, 58, 86, 92, 72, 62);
 INSERT INTO marks VALUES (3622, 'MANOJ', 86, 56, 62, 86, 52, 64);
 INSERT INTO marks VALUES (1948, 'REEHAN', 63, 68, 52, 56, 96, 76);
 INSERT INTO marks VALUES (1482, 'KAJOL', 49, 54, 48, 76, 62, 55);
-INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);
-<hr>
-CREATE TABLE BESCOM (
+INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE BESCOM (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>CREATE TABLE BESCOM (
     RRNO VARCHAR(10) PRIMARY KEY,
     CUSTNAME VARCHAR(25) NOT NULL,
     BILLDATE DATE,
@@ -481,9 +466,9 @@ INSERT INTO BESCOM VALUES ('E6221', 'MANOJ', '2024-05-18', 72);
 INSERT INTO BESCOM VALUES ('E5822', 'REEHAN', '2024-02-19', 92);
 INSERT INTO BESCOM VALUES ('E1692', 'KAJOL', '2024-03-25', 73);
 INSERT INTO BESCOM VALUES ('E6721', 'KUMAR', '2024-07-14', 589);
-INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);
-<hr>
-CREATE TABLE student (
+INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE student (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>CREATE TABLE student (
     Rollno INT(5) PRIMARY KEY,
     Sname VARCHAR(15) NOT NULL,
     dob DATE,
@@ -501,9 +486,9 @@ INSERT INTO student VALUES (5212, 'Vijaya', '2007-07-28', 'F', 'PCMC', '2A');
 INSERT INTO student VALUES (1029, 'Bharath', '2005-01-12', 'M', 'BASC', '2B');
 INSERT INTO student VALUES (2152, 'Rekha', '2006-06-08', 'F', 'CEBA', '2C');
 INSERT INTO student VALUES (1948, 'Reehan', '2005-04-17', 'M', 'CEBA', '2C');
-INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');
-<hr>
-CREATE TABLE Library (
+INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE Library (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>CREATE TABLE Library (
     Title VARCHAR(75) NOT NULL,
     Author VARCHAR(60),
     Year INT(4),
@@ -521,8 +506,8 @@ INSERT INTO Library VALUES ('AI 2041', 'Ramya', 2021, 'AI', 1000.00, 2);
 INSERT INTO Library VALUES ('Hardware and Software', 'Chethan', 2000, 'Computer science', 500.00, 7);
 INSERT INTO Library VALUES ('Automation', 'Dev', 2018, 'Science', 750.00, 4);
 INSERT INTO Library VALUES ('Healthcare and AI', 'Eshwar', 2019, 'AI', 950.00, 9);
-INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);
-</pre>
+INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);</pre></div>
+</div>
 <script>
 function logout() {
   localStorage.removeItem("loggedIn");

@@ -3,75 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="123.png">
   <title>Log In</title>
 
   <script src="pass.js" defer></script>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+      --bg: #05060a;
+      --surface: rgba(21, 26, 36, 0.6);
+      --border: #232936;
+      --text: #eef1f8;
+      --text-dim: #8892a6;
+      --blue: #5facfc;
+      --blue-bright: #8fc9ff;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      height: 100vh;
-      background: #060607;
-      backdrop-filter: blur(10px);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(95, 172, 252, 0.16), transparent 55%),
+        var(--bg);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #5facfc;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
       text-align: center;
+      padding: 24px;
     }
 
-    h1 {
-      font-size: 3em;
-      margin-bottom: 20px;
+    .icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px -10px rgba(95, 172, 252, 0.6);
+    }
+
+    .icon-badge svg { width: 26px; height: 26px; }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7em;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      margin: 0 0 26px;
     }
 
     form {
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(10px);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px 30px;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       width: 300px;
     }
 
-    input, textarea {
-      padding: 10px;
-      margin-bottom: 15px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
+    label {
+      text-align: left;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
     }
+
+    input, textarea {
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #0c0f16;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    input::placeholder { color: #5a6275; }
 
     input:focus, textarea:focus {
       outline: none;
-      box-shadow: 0 0 0 2px #5facfc;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(95, 172, 252, 0.22);
     }
 
     .submit-button {
-      background: linear-gradient(#5facfc);
-      color: rgb(0, 0, 0);
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue));
+      color: #06090f;
       border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      padding: 13px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      margin-top: 45px;
+      transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+      margin-top: 8px;
+      box-shadow: 0 8px 24px -8px rgba(95, 172, 252, 0.55);
     }
 
     .submit-button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(95, 172, 252, 0.7);
+      filter: brightness(1.05);
+    }
+
+    .submit-button:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 3px;
     }
   </style>
 </head>
 <body>
 
+<div class="icon-badge">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="10" width="16" height="10" rx="2" stroke="#06090f" stroke-width="1.8"/>
+    <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#06090f" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+</div>
+
 <form onsubmit="return passcheck()">
   <h2>CODE PAGLU</h2>
+  <p class="subtitle">Enter the credentials to continue</p>
 
-  <input type="text" placeholder="Username" required />
+  <label for="user1">Username</label>
+  <input type="text" id="user1" placeholder="Username" required />
+
+  <label for="pass1">Password</label>
   <input type="password" placeholder="Password" id="pass1" required />
 
   <input class="submit-button" type="submit" value="Login" />
@@ -79,14 +160,3 @@
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-

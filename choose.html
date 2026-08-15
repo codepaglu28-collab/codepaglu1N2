@@ -31,16 +31,19 @@
 <body>
 <div class="codeimg">
     <img src="1234.png" alt="">
+    <p class="eyebrow">Welcome back</p>
+    <h1 class="choose-title">Choose your year</h1>
+    <p class="choose-sub">Pick a set of programs to view</p>
+    <hr class="divider-line">
 
     <button class="button" onclick="window.location.href='logged in.html'">
        <b style="color: black;">1st Year Code</b>
     </button>
-     <button class="button" onclick="window.location.href='login.html'">
-       <b style="color: black;">2nd Year code</b>
+     <button class="button secondary" onclick="window.location.href='login.html'">
+       <b>2nd Year code</b>
     </button>
-    <button class="button" onclick="logout()">
-      <b style="color: black;">Log Out</b>
-
+    <button class="button ghost" onclick="logout()">
+      <b>Log Out</b>
     </button>
 
 <script>
@@ -51,5 +54,6 @@ function logout() {
   window.location.replace("index.html");
 }
 </script>
+</div>
 </body>
 </html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Code Paglu</title>
+    <link rel="icon" type="image/x-icon" href="123.png">
+    <script src="copy.js" defer></script>
+    <script>
+  // 🔒 Always check login
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.replace("login.html");
+  }
+
+  // 🚫 Prevent page from being cached
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted || window.performance.getEntriesByType("navigation")[0].type === "back_forward") {
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.replace("login.html");
+      }
+    }
+  });
+
+  // 🚫 Block back button
+  history.pushState(null, null, location.href);
+  window.onpopstate = function () {
+    history.go(1);
+  };
+</script>
+    <style>
+        .code-card pre { text-align: left; white-space: pre; overflow-x: auto; line-height: 1.45; tab-size: 4; font-family: Consolas, "Courier New", monospace; }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div class="brand"><span class="dot"></span>CODE PAGLU<span class="page-tag">2nd Year Code SQL for record</span></div>
+    <button class="button" onclick="logout()">
+      <b>Log Out</b>
+    </button>
+</div>
+<div class="page-shell">
+<div class="page-intro">
+    <h1>2nd Year Code SQL for record</h1>
+    <p>SQL reference for record</p>
+</div>
+<div class="section-header"><div class="chip">PART <span>B</span></div><div class="line"></div></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Student marks</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>
+PROGRAME B1
+
+create database I260;
+Query OK, 1 row affected (0.01 sec)
+
+use I260;
+Database changed
+
+CREATE TABLE marks (Rollno INT(5) PRIMARY KEY,Sname VARCHAR(15) NOT NULL,Lang INT(3),Eng INT(3),Sub1 INT(3),Sub2 INT(3),Sub3 INT(3),Sub4 INT(3));
+Query OK, 0 rows affected, 7 warnings (0.02 sec)
+
+INSERT INTO marks VALUES (1010, 'RAJ', 89, 97, 98, 99, 86, 95);
+Query OK, 1 row affected (0.07 sec)
+
+INSERT INTO marks VALUES (1026, 'KIRAN', 67, 62, 72, 86, 72, 62);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (1042, 'ANAND', 78, 87, 92, 82, 72, 76);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (1250, 'RAM', 72, 86, 72, 62, 87, 68);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (5212, 'VIJAYA', 46, 58, 86, 92, 72, 62);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (3622, 'MANOJ', 86, 56, 62, 86, 52, 64);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (1948, 'REEHAN', 63, 68, 52, 56, 96, 76);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (1482, 'KAJOL', 49, 54, 48, 76, 62, 55);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);
+Query OK, 1 row affected (0.01 sec)
+
+select * from marks;
++--------+--------+------+------+------+------+------+------+
+| Rollno | Sname  | Lang | Eng  | Sub1 | Sub2 | Sub3 | Sub4 |
++--------+--------+------+------+------+------+------+------+
+|   1010 | RAJ    |   89 |   97 |   98 |   99 |   86 |   95 |
+|   1026 | KIRAN  |   67 |   62 |   72 |   86 |   72 |   62 |
+|   1042 | ANAND  |   78 |   87 |   92 |   82 |   72 |   76 |
+|   1250 | RAM    |   72 |   86 |   72 |   62 |   87 |   68 |
+|   1482 | KAJOL  |   49 |   54 |   48 |   76 |   62 |   55 |
+|   1947 | KUMAR  |   98 |   98 |   99 |  100 |   97 |   99 |
+|   1948 | REEHAN |   63 |   68 |   52 |   56 |   96 |   76 |
+|   3622 | MANOJ  |   86 |   56 |   62 |   86 |   52 |   64 |
+|   5212 | VIJAYA |   46 |   58 |   86 |   92 |   72 |   62 |
++--------+--------+------+------+------+------+------+------+
+9 rows in set (0.00 sec)
+
+describe marks;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| Rollno | int         | NO   | PRI | NULL    |       |
+| Sname  | varchar(15) | NO   |     | NULL    |       |
+| Lang   | int         | YES  |     | NULL    |       |
+| Eng    | int         | YES  |     | NULL    |       |
+| Sub1   | int         | YES  |     | NULL    |       |
+| Sub2   | int         | YES  |     | NULL    |       |
+| Sub3   | int         | YES  |     | NULL    |       |
+| Sub4   | int         | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+alter table marks add(total int(3), percent float(5,3));
+Query OK, 0 rows affected, 2 warnings (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 2
+
+update marks set total = lang+eng+sub1+sub2+sub3+sub4;
+Query OK, 9 rows affected (0.00 sec)
+Rows matched: 9  Changed: 9  Warnings: 0
+
+update marks set percent = total/600*100;
+Query OK, 9 rows affected (0.00 sec)
+Rows matched: 9  Changed: 9  Warnings: 0
+
+select sname, percent from marks where percent >=60;
++--------+---------+
+| sname  | percent |
++--------+---------+
+| RAJ    |  94.000 |
+| KIRAN  |  70.167 |
+| ANAND  |  81.167 |
+| RAM    |  74.500 |
+| KUMAR  |  98.500 |
+| REEHAN |  68.500 |
+| MANOJ  |  67.667 |
+| VIJAYA |  69.333 |
++--------+---------+
+8 rows in set (0.00 sec)
+
+select sname, percent from marks where percent between 60 and 85;
++--------+---------+
+| sname  | percent |
++--------+---------+
+| KIRAN  |  70.167 |
+| ANAND  |  81.167 |
+| RAM    |  74.500 |
+| REEHAN |  68.500 |
+| MANOJ  |  67.667 |
+| VIJAYA |  69.333 |
++--------+---------+
+6 rows in set (0.00 sec)
+
+select sname, percent from marks order by percent desc;
++--------+---------+
+| sname  | percent |
++--------+---------+
+| KUMAR  |  98.500 |
+| RAJ    |  94.000 |
+| ANAND  |  81.167 |
+| RAM    |  74.500 |
+| KIRAN  |  70.167 |
+| VIJAYA |  69.333 |
+| REEHAN |  68.500 |
+| MANOJ  |  67.667 |
+| KAJOL  |  57.333 |
++--------+---------+
+9 rows in set (0.00 sec)
+</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">BESCOM electricity bill</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>
+PROGRAME B2
+
+CREATE TABLE BESCOM (RRNO VARCHAR(10) PRIMARY KEY,CUSTNAME VARCHAR(25) NOT NULL,BILLDATE DATE,UNITS INT(4));
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+INSERT INTO BESCOM VALUES ('E1120', 'RAJ', '2024-05-05', 250);
+Query OK, 1 row affected (0.01 sec)
+
+INSERT INTO BESCOM VALUES ('E2210', 'KIRAN', '2024-03-26', 178);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E1450', 'ANAND', '2024-04-15', 56);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E2126', 'RAM', '2024-05-08', 782);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E1562', 'MANJULA', '2024-05-02', 562);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E6221', 'MANOJ', '2024-05-18', 72);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E5822', 'REEHAN', '2024-02-19', 92);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E1692', 'KAJOL', '2024-03-25', 73);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E6721', 'KUMAR', '2024-07-14', 589);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);
+Query OK, 1 row affected (0.01 sec)
+
+describe BESCOM;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| RRNO     | varchar(10) | NO   | PRI | NULL    |       |
+| CUSTNAME | varchar(25) | NO   |     | NULL    |       |
+| BILLDATE | date        | YES  |     | NULL    |       |
+| UNITS    | int         | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+Select * from BESCOM;
++-------+----------+------------+-------+
+| RRNO  | CUSTNAME | BILLDATE   | UNITS |
++-------+----------+------------+-------+
+| E1120 | RAJ      | 2024-05-05 |   250 |
+| E1450 | ANAND    | 2024-04-15 |    56 |
+| E1562 | MANJULA  | 2024-05-02 |   562 |
+| E1692 | KAJOL    | 2024-03-25 |    73 |
+| E2126 | RAM      | 2024-05-08 |   782 |
+| E2210 | KIRAN    | 2024-03-26 |   178 |
+| E2682 | REEMA    | 2024-05-11 |   100 |
+| E5822 | REEHAN   | 2024-02-19 |    92 |
+| E6221 | MANOJ    | 2024-05-18 |    72 |
+| E6721 | KUMAR    | 2024-07-14 |   589 |
++-------+----------+------------+-------+
+10 rows in set (0.00 sec)
+
+ALTER TABLE BESCOM ADD BILLAMT FLOAT(7,2);
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+UPDATE BESCOM SET BILLAMT = 100 + UNITS * 7.50 WHERE UNITS <= 100;
+Query OK, 5 rows affected (0.00 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+UPDATE BESCOM SET BILLAMT = 100 + (100 * 7.50) + (UNITS - 100) * 8.50 WHERE UNITS > 100;
+Query OK, 5 rows affected (0.00 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+SELECT MAX(BILLAMT), min(billamt), avg(billamt), sum(billamt) FROM BESCOM;
++--------------+--------------+--------------+--------------+
+| MAX(BILLAMT) | min(billamt) | avg(billamt) | sum(billamt) |
++--------------+--------------+--------------+--------------+
+|      6647.00 |       520.00 |  2351.600000 |     23516.00 |
++--------------+--------------+--------------+--------------+
+1 row in set (0.00 sec)
+
+select rrno from BESCOM order by rrno;
++-------+
+| rrno  |
++-------+
+| E1120 |
+| E1450 |
+| E1562 |
+| E1692 |
+| E2126 |
+| E2210 |
+| E2682 |
+| E5822 |
+| E6221 |
+| E6721 |
++-------+
+10 rows in set (0.00 sec)
+</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Student details</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>
+PROGRAME B3
+
+CREATE TABLE student (Rollno INT(5) PRIMARY KEY,Sname VARCHAR(15) NOT NULL,dob DATE,Gender CHAR(1),Combn VARCHAR(5),Class VARCHAR(6));
+Query OK, 0 rows affected, 1 warning (0.02 sec)
+
+INSERT INTO student VALUES (3739, 'Uday', '2004-09-12', 'M', 'PCMC', '2B');
+Query OK, 1 row affected (0.01 sec)
+
+INSERT INTO student VALUES (1001, 'Raj Kumar', '2005-05-21', 'M', 'BASC', '2A');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (1005, 'Kiran', '2004-11-15', 'M', 'PCMC', '2B');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (1042, 'Anand', '2005-12-22', 'M', 'CEBA', '2C');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (1250, 'Ram', '2004-06-18', 'M', 'PCMC', '2A');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (5212, 'Vijaya', '2007-07-28', 'F', 'PCMC', '2A');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (1029, 'Bharath', '2005-01-12', 'M', 'BASC', '2B');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (2152, 'Rekha', '2006-06-08', 'F', 'CEBA', '2C');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (1948, 'Reehan', '2005-04-17', 'M', 'CEBA', '2C');
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');
+Query OK, 1 row affected (0.01 sec)
+
+select * from student;
++--------+-----------+------------+--------+-------+-------+
+| Rollno | Sname     | dob        | Gender | Combn | Class |
++--------+-----------+------------+--------+-------+-------+
+|   1001 | Raj Kumar | 2005-05-21 | M      | BASC  | 2A    |
+|   1005 | Kiran     | 2004-11-15 | M      | PCMC  | 2B    |
+|   1029 | Bharath   | 2005-01-12 | M      | BASC  | 2B    |
+|   1042 | Anand     | 2005-12-22 | M      | CEBA  | 2C    |
+|   1250 | Ram       | 2004-06-18 | M      | PCMC  | 2A    |
+|   1948 | Reehan    | 2005-04-17 | M      | CEBA  | 2C    |
+|   2152 | Rekha     | 2006-06-08 | F      | CEBA  | 2C    |
+|   2443 | Manjula   | 2005-08-15 | F      | PCMC  | 2B    |
+|   3739 | Uday      | 2004-09-12 | M      | PCMC  | 2B    |
+|   5212 | Vijaya    | 2007-07-28 | F      | PCMC  | 2A    |
++--------+-----------+------------+--------+-------+-------+
+10 rows in set (0.00 sec)
+
+select * from student where combn='BASC' or combn='CEBA';
++--------+-----------+------------+--------+-------+-------+
+| Rollno | Sname     | dob        | Gender | Combn | Class |
++--------+-----------+------------+--------+-------+-------+
+|   1001 | Raj Kumar | 2005-05-21 | M      | BASC  | 2A    |
+|   1029 | Bharath   | 2005-01-12 | M      | BASC  | 2B    |
+|   1042 | Anand     | 2005-12-22 | M      | CEBA  | 2C    |
+|   1948 | Reehan    | 2005-04-17 | M      | CEBA  | 2C    |
+|   2152 | Rekha     | 2006-06-08 | F      | CEBA  | 2C    |
++--------+-----------+------------+--------+-------+-------+
+5 rows in set (0.00 sec)
+
+select distinct(combn) from student;
++-------+
+| combn |
++-------+
+| BASC  |
+| PCMC  |
+| CEBA  |
++-------+
+3 rows in set (0.00 sec)
+
+select sname from student order by sname;
++-----------+
+| sname     |
++-----------+
+| Anand     |
+| Bharath   |
+| Kiran     |
+| Manjula   |
+| Raj Kumar |
+| Ram       |
+| Reehan    |
+| Rekha     |
+| Uday      |
+| Vijaya    |
++-----------+
+10 rows in set (0.00 sec)
+
+select sname, class from student order by class, sname;
++-----------+-------+
+| sname     | class |
++-----------+-------+
+| Raj Kumar | 2A    |
+| Ram       | 2A    |
+| Vijaya    | 2A    |
+| Bharath   | 2B    |
+| Kiran     | 2B    |
+| Manjula   | 2B    |
+| Uday      | 2B    |
+| Anand     | 2C    |
+| Reehan    | 2C    |
+| Rekha     | 2C    |
++-----------+-------+
+10 rows in set (0.00 sec)
+
+SELECT * FROM student WHERE MONTH(dob) = 6;
++--------+-------+------------+--------+-------+-------+
+| Rollno | Sname | dob        | Gender | Combn | Class |
++--------+-------+------------+--------+-------+-------+
+|   1250 | Ram   | 2004-06-18 | M      | PCMC  | 2A    |
+|   2152 | Rekha | 2006-06-08 | F      | CEBA  | 2C    |
++--------+-------+------------+--------+-------+-------+
+2 rows in set (0.00 sec)
+
+SELECT gender, COUNT(*) FROM student GROUP BY gender;
++--------+----------+
+| gender | COUNT(*) |
++--------+----------+
+| M      |        7 |
+| F      |        3 |
++--------+----------+
+2 rows in set (0.00 sec)
+</pre></div>
+<div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">Library books</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
+<pre>
+PROGRAME B4
+
+CREATE TABLE Library (Title VARCHAR(75) NOT NULL,Author VARCHAR(60),Year INT(4),Category VARCHAR(25),Price FLOAT(7,2),Qty INT(4));
+Query OK, 0 rows affected, 3 warnings (0.05 sec)
+
+INSERT INTO Library VALUES ('The Data Science', 'Darshan', 2019, 'Data science', 750.00, 12);
+Query OK, 1 row affected (0.01 sec)
+
+INSERT INTO Library VALUES ('Computer Programs', 'Harsha', NULL, 'Computer', 700.00, 6);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Computer Science', 'Reeta', 2019, 'Textbook', 450.00, 4);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('AI', 'Sagar', 2016, 'AI', 200.00, 7);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Robots', 'Arshan', 2018, 'Textbook', 750.00, 9);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('AI 2041', 'Ramya', 2021, 'AI', 1000.00, 2);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Hardware and Software', 'Chethan', 2000, 'Computer science', 500.00, 7);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Automation', 'Dev', 2018, 'Science', 750.00, 4);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Healthcare and AI', 'Eshwar', 2019, 'AI', 950.00, 9);
+Query OK, 1 row affected (0.00 sec)
+
+INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);
+Query OK, 1 row affected (0.01 sec)
+
+select * from Library;
++-----------------------+---------+------+------------------+---------+------+
+| Title                 | Author  | Year | Category         | Price   | Qty  |
++-----------------------+---------+------+------------------+---------+------+
+| The Data Science      | Darshan | 2019 | Data science     |  750.00 |   12 |
+| Computer Programs     | Harsha  | NULL | Computer         |  700.00 |    6 |
+| Computer Science      | Reeta   | 2019 | Textbook         |  450.00 |    4 |
+| AI                    | Sagar   | 2016 | AI               |  200.00 |    7 |
+| Robots                | Arshan  | 2018 | Textbook         |  750.00 |    9 |
+| AI 2041               | Ramya   | 2021 | AI               | 1000.00 |    2 |
+| Hardware and Software | Chethan | 2000 | Computer science |  500.00 |    7 |
+| Automation            | Dev     | 2018 | Science          |  750.00 |    4 |
+| Healthcare and AI     | Eshwar  | 2019 | AI               |  950.00 |    9 |
+| Data mining           | Dravid  | 2014 | Data Science     |  400.00 |    5 |
++-----------------------+---------+------+------------------+---------+------+
+10 rows in set (0.00 sec)
+
+alter table Library add(amount float(7,2));
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+update Library set amount = price * qty;
+Query OK, 10 rows affected (0.00 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+select price from Library where price between 400 and 900;
++--------+
+| price  |
++--------+
+| 750.00 |
+| 700.00 |
+| 450.00 |
+| 750.00 |
+| 500.00 |
+| 750.00 |
+| 400.00 |
++--------+
+7 rows in set (0.00 sec)
+
+select title, year from Library where year is NULL;
++-------------------+------+
+| title             | year |
++-------------------+------+
+| Computer Programs | NULL |
++-------------------+------+
+1 row in set (0.00 sec)
+
+select Author from Library where author like 'C%' or author like 'D%';
++---------+
+| Author  |
++---------+
+| Darshan |
+| Chethan |
+| Dev     |
+| Dravid  |
++---------+
+4 rows in set (0.00 sec)
+
+SELECT Title, Year, Category FROM Library WHERE Category LIKE '%science%';
++-----------------------+------+------------------+
+| Title                 | Year | Category         |
++-----------------------+------+------------------+
+| The Data Science      | 2019 | Data science     |
+| Hardware and Software | 2000 | Computer science |
+| Automation            | 2018 | Science          |
+| Data mining           | 2014 | Data Science     |
++-----------------------+------+------------------+
+4 rows in set (0.00 sec)
+
+SELECT year, price FROM Library WHERE Year >= 2010 AND Price < 750;
++------+--------+
+| year | price  |
++------+--------+
+| 2019 | 450.00 |
+| 2016 | 200.00 |
+| 2014 | 400.00 |
++------+--------+
+3 rows in set (0.00 sec)
+</pre></div>
+</div>
+<script>
+function logout() {
+  localStorage.removeItem("loggedIn");
+
+  // 🔥 Replace instead of href (important)
+  window.location.replace("index.html");
+}
+</script>
+</body>
+</html>

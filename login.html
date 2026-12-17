@@ -448,7 +448,16 @@ INSERT INTO marks VALUES (5212, 'VIJAYA', 46, 58, 86, 92, 72, 62);
 INSERT INTO marks VALUES (3622, 'MANOJ', 86, 56, 62, 86, 52, 64);
 INSERT INTO marks VALUES (1948, 'REEHAN', 63, 68, 52, 56, 96, 76);
 INSERT INTO marks VALUES (1482, 'KAJOL', 49, 54, 48, 76, 62, 55);
-INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);</pre></div>
+INSERT INTO marks VALUES (1947, 'KUMAR', 98, 98, 99, 100, 97, 99);
+
+select * from marks;
+describe marks; 
+alter table marks add(total int(3), percent float(5,3)); 
+update marks set total = lang+eng+sub1+sub2+sub3+sub4; 
+update marks set percent = total/600*100; 
+select sname, percent from marks where percent >=60;
+select sname, percent from marks where percent between 60 and 85; 
+select sname, percent from marks order by percent desc;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE BESCOM (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
 <pre>CREATE TABLE BESCOM (
     RRNO VARCHAR(10) PRIMARY KEY,
@@ -466,7 +475,15 @@ INSERT INTO BESCOM VALUES ('E6221', 'MANOJ', '2024-05-18', 72);
 INSERT INTO BESCOM VALUES ('E5822', 'REEHAN', '2024-02-19', 92);
 INSERT INTO BESCOM VALUES ('E1692', 'KAJOL', '2024-03-25', 73);
 INSERT INTO BESCOM VALUES ('E6721', 'KUMAR', '2024-07-14', 589);
-INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);</pre></div>
+INSERT INTO BESCOM VALUES ('E2682', 'REEMA', '2024-05-11', 100);
+
+describe bescom; 
+Select * from bescom; 
+ALTER TABLE BESCOM ADD BILLAMT FLOAT(7,2); 
+UPDATE BESCOM SET BILLAMT = 100 + UNITS * 7.50 WHERE UNITS <= 100;
+UPDATE BESCOM SET BILLAMT = 100 + (100 * 7.50) + (UNITS - 100) * 8.50 WHERE UNITS > 100; 
+SELECT MAX(BILLAMT), min(billamt), avg(billamt), sum(billamt) FROM BESCOM; 
+select rrno from bescom order by rrno;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE student (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
 <pre>CREATE TABLE student (
     Rollno INT(5) PRIMARY KEY,
@@ -486,7 +503,15 @@ INSERT INTO student VALUES (5212, 'Vijaya', '2007-07-28', 'F', 'PCMC', '2A');
 INSERT INTO student VALUES (1029, 'Bharath', '2005-01-12', 'M', 'BASC', '2B');
 INSERT INTO student VALUES (2152, 'Rekha', '2006-06-08', 'F', 'CEBA', '2C');
 INSERT INTO student VALUES (1948, 'Reehan', '2005-04-17', 'M', 'CEBA', '2C');
-INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');</pre></div>
+INSERT INTO student VALUES (2443, 'Manjula', '2005-08-15', 'F', 'PCMC', '2B');
+
+select * from student; 
+elect * from student where combn='BASC' or combn='CEBA';  
+select distinct(combn) from student; 
+select sname from student order by sname;  
+select sname, class from student group by class order by sname; 
+SELECT * FROM student WHERE MONTH(dob) = 6;  
+SELECT gender, COUNT(*) FROM student GROUP BY gender;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE Library (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
 <pre>CREATE TABLE Library (
     Title VARCHAR(75) NOT NULL,
@@ -506,7 +531,16 @@ INSERT INTO Library VALUES ('AI 2041', 'Ramya', 2021, 'AI', 1000.00, 2);
 INSERT INTO Library VALUES ('Hardware and Software', 'Chethan', 2000, 'Computer science', 500.00, 7);
 INSERT INTO Library VALUES ('Automation', 'Dev', 2018, 'Science', 750.00, 4);
 INSERT INTO Library VALUES ('Healthcare and AI', 'Eshwar', 2019, 'AI', 950.00, 9);
-INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);</pre></div>
+INSERT INTO Library VALUES ('Data mining', 'Dravid', 2014, 'Data Science', 400.00, 5);
+
+select * from library;  
+alter table library add(amount float(7,2)); 
+update library set amount = price * qty;  
+select price from library where price between 400 and 900;  
+select title, year from library where year is NULL; 
+select Author from library where author like 'C%' or author like 'D%'; 
+SELECT Title, Year, Category FROM Library WHERE Category LIKE '%science%';  
+SELECT year, price FROM Library WHERE Year >= 2010 AND Price < 750;</pre></div>
 </div>
 <script>
 function logout() {

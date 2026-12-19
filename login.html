@@ -429,16 +429,7 @@ display_queue(q)
     </pre></div>
 <div class="section-header"><div class="chip">PART <span>B</span></div><div class="line"></div></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE marks (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
-<pre>CREATE TABLE marks (
-    Rollno INT(5) PRIMARY KEY,
-    Sname VARCHAR(15) NOT NULL,
-    Lang INT(3),
-    Eng INT(3),
-    Sub1 INT(3),
-    Sub2 INT(3),
-    Sub3 INT(3),
-    Sub4 INT(3)
-);
+<pre>CREATE TABLE marks (Rollno INT(5) PRIMARY KEY,Sname VARCHAR(15) NOT NULL,Lang INT(3),Eng INT(3),Sub1 INT(3),Sub2 INT(3),Sub3 INT(3),Sub4 INT(3));
 
 INSERT INTO marks VALUES (1010, 'RAJ', 89, 97, 98, 99, 86, 95);
 INSERT INTO marks VALUES (1026, 'KIRAN', 67, 62, 72, 86, 72, 62);
@@ -459,12 +450,7 @@ select sname, percent from marks where percent >=60;
 select sname, percent from marks where percent between 60 and 85; 
 select sname, percent from marks order by percent desc;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE BESCOM (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
-<pre>CREATE TABLE BESCOM (
-    RRNO VARCHAR(10) PRIMARY KEY,
-    CUSTNAME VARCHAR(25) NOT NULL,
-    BILLDATE DATE,
-    UNITS INT(4)
-);
+<pre>CREATE TABLE BESCOM (RRNO VARCHAR(10) PRIMARY KEY,CUSTNAME VARCHAR(25) NOT NULL,BILLDATE DATE,UNITS INT(4));
 
 INSERT INTO BESCOM VALUES ('E1120', 'RAJ', '2024-05-05', 250);
 INSERT INTO BESCOM VALUES ('E2210', 'KIRAN', '2024-03-26', 178);
@@ -485,14 +471,7 @@ UPDATE BESCOM SET BILLAMT = 100 + (100 * 7.50) + (UNITS - 100) * 8.50 WHERE UNIT
 SELECT MAX(BILLAMT), min(billamt), avg(billamt), sum(billamt) FROM BESCOM; 
 select rrno from bescom order by rrno;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE student (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
-<pre>CREATE TABLE student (
-    Rollno INT(5) PRIMARY KEY,
-    Sname VARCHAR(15) NOT NULL,
-    dob DATE,
-    Gender CHAR(1),
-    Combn VARCHAR(5),
-    Class VARCHAR(6)
-);
+<pre>CREATE TABLE student (Rollno INT(5) PRIMARY KEY,Sname VARCHAR(15) NOT NULL,dob DATE,Gender CHAR(1),Combn VARCHAR(5),Class VARCHAR(6));
 
 INSERT INTO student VALUES (3739, 'Uday', '2004-09-12', 'M', 'PCMC', '2B');
 INSERT INTO student VALUES (1001, 'Raj Kumar', '2005-05-21', 'M', 'BASC', '2A');
@@ -513,14 +492,7 @@ select sname, class from student group by class order by sname;
 SELECT * FROM student WHERE MONTH(dob) = 6;  
 SELECT gender, COUNT(*) FROM student GROUP BY gender;</pre></div>
 <div class="code-card"><div class="code-card-bar"><div class="bar-left"><div class="dots"><span></span><span></span><span></span></div><span class="snippet-label">CREATE TABLE Library (</span></div><button class="copy-btn" type="button" data-label="Copy" onclick="copyCode(this)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg><span class="copy-label">Copy</span></button></div>
-<pre>CREATE TABLE Library (
-    Title VARCHAR(75) NOT NULL,
-    Author VARCHAR(60),
-    Year INT(4),
-    Category VARCHAR(25),
-    Price FLOAT(7,2),
-    Qty INT(4)
-);
+<pre>CREATE TABLE Library (Title VARCHAR(75) NOT NULL,Author VARCHAR(60),Year INT(4),Category VARCHAR(25),Price FLOAT(7,2),Qty INT(4));
 
 INSERT INTO Library VALUES ('The Data Science', 'Darshan', 2019, 'Data science', 750.00, 12);
 INSERT INTO Library VALUES ('Computer Programs', 'Harsha', NULL, 'Computer', 700.00, 6);
